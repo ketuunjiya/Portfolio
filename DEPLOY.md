@@ -1,14 +1,24 @@
-# Put the portfolio online (Render)
+# Put the portfolio online for free (Render free plan)
 
-Your site needs a host that can run Python. These steps use Render. Any Docker host works the same way.
+Your site needs a host that can run Python. These steps use Render's free plan.
 
-1. Push this folder to your GitHub repo (`ketuunjiya/Portfolio`) so `Dockerfile` and `render.yaml` sit at the top level.
-   The `database/` folder is ignored on purpose: it holds your admin password hash and enquiries.
-2. On render.com: New > Blueprint > pick the repo. Render reads `render.yaml`.
-3. When asked, set **ADMIN_PASSWORD** (your admin login, 8+ characters). Set **SITE_URL** to your real address once you have it.
-4. Deploy. Open `https://<your-service>.onrender.com/` for the site and `/admin.html` for the admin.
-5. Optional: add your own domain in Render > Settings > Custom Domains, then update SITE_URL and submit `/sitemap.xml` to Google Search Console.
+1. On render.com sign in with GitHub, then New > Blueprint, and pick the `Portfolio` repo. Render reads `render.yaml`.
+2. When asked, set **ADMIN_PASSWORD** (your admin login, 8+ characters). Leave SITE_URL empty for now.
+3. Deploy (a few minutes). Open `https://<your-service>.onrender.com/` for the site and `/admin.html` for the admin.
+4. Copy that address into the SITE_URL setting (Render > Environment) so Google sitemaps use the right address.
 
-Your 6 current projects load automatically the first time (from `portfolio-data.json`).
-Photos you add later and all enquiries are stored on the persistent disk (`/data`), so redeploys keep them.
-Back them up from Render's disk snapshots.
+## What the free plan means (important)
+- The site "sleeps" after about 15 minutes with no visitors. The next visitor waits roughly 30-60 seconds while it wakes.
+- Free plans have no persistent disk. Each restart or redeploy resets the online database to your 6 saved projects
+  (loaded from `portfolio-data.json`). So projects, photos and contact-form enquiries added **on the live site** are temporary.
+- To keep new work permanently: add it by running the site on your computer (VS Code, press F5), then update
+  `portfolio-data.json` and the images in the repo and push to GitHub.
+
+## Want admin edits and enquiries to stay forever?
+Switch to a paid plan with a disk: in `render.yaml` set `plan: starter` and add
+```
+    disk:
+      name: portfolio-data
+      mountPath: /data
+      sizeGB: 2
+```
