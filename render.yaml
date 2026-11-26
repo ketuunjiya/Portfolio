@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: ketu-portfolio
+    runtime: docker
+    plan: starter            # a persistent disk needs a paid plan
+    healthCheckPath: /api/health
+    envVars:
+      - key: ADMIN_PASSWORD  # you type this in the Render dashboard; never commit it
+        sync: false
+      - key: SITE_URL        # e.g. https://ketupatel.com (fill in once you know the address)
+        sync: false
+    disk:
+      name: portfolio-data
+      mountPath: /data
+      sizeGB: 2

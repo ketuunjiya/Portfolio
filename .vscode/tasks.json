@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start portfolio",
+      "type": "shell",
+      "command": "python3",
+      "args": [
+        "server.py"
+      ],
+      "windows": {
+        "command": "py",
+        "args": [
+          "-3",
+          "server.py"
+        ]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+KETU PORTFOLIO  -  database + admin edition
+===========================================
+
+RUN IT (about 30 seconds)
+1. Install Python 3.10 or newer from python.org (nothing else to install).
+   On Windows, tick "Add Python to PATH" in the installer.
+2. Unzip, then open this folder in VS Code (File > Open Folder).
+3. Press F5   (or Ctrl+Shift+B, or in the terminal run:  python server.py
+   On Windows:  py -3 server.py)
+4. Your browser opens the site. If it does not, go to http://127.0.0.1:8000
+
+PAGES
+  Site:   http://127.0.0.1:8000
+  Admin:  http://127.0.0.1:8000/admin.html     <- only you. There is no link to it on the public site.
+
+FIRST TIME IN THE ADMIN
+  You are asked to choose a password (8+ characters). After that, log in with it.
+  Once logged in you can:
+    - Add / edit / delete / reorder projects on the Work page and the Clients page
+    - Give every project a Cover image (shown on the Work / Clients pages) and
+      as many Gallery photos as you like (shown on the project page)
+    - Big photos are shrunk automatically in your browser, so 50 + 50 projects stay fast
+    - Search your projects and use the top arrow to move one to the first place
+    - Save a project as a draft (only you can see drafts)
+    - Read enquiries sent from the contact form
+  While you are logged in, the public Work, Clients and Project pages also show
+  small "Add" and "Edit" buttons. Visitors never see them and the server rejects
+  any change that does not come from a logged-in admin.
+
+SEO (GOOGLE)
+  Every page has its own title, description, keywords and structured data.
+  /sitemap.xml and /robots.txt are made automatically.
+  When the site is online: Admin > Account > Website address, type your real domain,
+  then add the site to Google Search Console and submit  <your domain>/sitemap.xml
+  Nobody can promise the #1 place for the word "design". Phrases like
+  "graphic designer in Ahmedabad" are realistic to rank for.
+
+DATABASE
+  database/portfolio.sqlite3   (SQLite: tables projects, project_images, enquiries, settings, sessions)
+  Uploaded images go to assets/uploads/
+  To back up everything, copy those two. Do not publish the database folder.
+
+IF THE SERVER IS NOT RUNNING
+  The Work and Clients pages still show your work from portfolio-snapshot.js (a copy
+  the server refreshes after every change), so Live Server or double-clicking
+  index.html will display the site. Admin and the contact form need the server.
+
+PUTTING IT ONLINE
+  See DEPLOY.md. In short: push to GitHub, create a Render Blueprint from the repo,
+  set ADMIN_PASSWORD (and SITE_URL). DATA_DIR=/data keeps the database and uploads on a
+  persistent disk. Needs a host that can run Python (not GitHub Pages).
